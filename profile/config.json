@@ -1,0 +1,64 @@
+{
+  "username": "Ikhsaaan334",
+  "name": "IKHSAN",
+  "role": "Web Developer & Cyber Security Enthusiast",
+  "location": "Bandung, Indonesia",
+  "avatar": "profile/avatar.jpg",
+  "about": [
+    { "message": "finished my term as regional secretary, back to building", "label": "now" },
+    { "message": "learning web exploitation, recon & malware analysis", "label": "this week" },
+    { "message": "shipped hydrasec, a website vulnerability scanner", "label": "last month" },
+    { "message": "first lines of code as a CS student at BINUS Bandung", "label": "where it started" }
+  ],
+  "stack": [
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Python", "icon": "python" },
+    { "name": "PHP", "icon": "php" },
+    { "name": "Go", "icon": "go" },
+    { "name": "C++", "icon": "cplusplus" },
+    { "name": "React", "icon": "react" },
+    { "name": "Laravel", "icon": "laravel" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Tailwind CSS", "icon": "tailwindcss" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Linux", "icon": "linux" },
+    { "name": "Burp Suite", "icon": "burpsuite" },
+    { "name": "Nmap", "icon": "nmap" }
+  ],
+  "projects": [
+    {
+      "name": "Kodekita",
+      "url": "https://github.com/Ikhsaaan334/Kodekita",
+      "description": "Platform belajar coding interaktif berbahasa Indonesia: 7 bahasa, 706 materi, dan judge eksekusi kode nyata di sandbox terisolasi.",
+      "language": "TypeScript",
+      "tags": ["Education Platform", "Sandbox Judge", "Full Stack"]
+    },
+    {
+      "name": "hydrasec",
+      "url": "https://github.com/Ikhsaaan334/hydrasec",
+      "description": "Website Vulnerability Scanner untuk memetakan celah keamanan sebuah situs.",
+      "language": "JavaScript",
+      "tags": ["Security", "Scanner"]
+    },
+    {
+      "name": "sensei-desk",
+      "url": "https://github.com/Ikhsaaan334/sensei-desk",
+      "description": "Personal blog untuk menulis tutorial, catatan belajar, dan write-up.",
+      "language": "TypeScript",
+      "tags": ["Blog", "Web"]
+    },
+    {
+      "name": "Neural-Fuzzy Forwarding",
+      "url": "https://github.com/Ikhsaaan334/Adaptive-Neural-Fuzzy-Based-Forwarding-Strategy",
+      "description": "Adaptive neural-fuzzy based forwarding strategy — riset jaringan berbasis Python.",
+      "language": "Python",
+      "tags": ["Research", "Machine Learning"]
+    }
+  ],
+  "links": [
+    { "name": "GitHub", "url": "https://github.com/Ikhsaaan334", "icon": "github" },
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/muhammad-ikhsan-nur-rafid/", "icon": "linkedin" }
+  ]
+}

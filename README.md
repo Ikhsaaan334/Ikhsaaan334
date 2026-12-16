@@ -1,76 +1,19 @@
-<div align="center">
-  <img src="https://media1.tenor.com/m/4t1e6x5pQ8sAAAAC/hoshino-think-classes.gif" alt="Hoshino Think Classes" width="100%" style="border-radius: 15px;"/>
-  <br><br>
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=24&pause=1000&color=F7768E&center=true&vCenter=true&width=600&lines=Hi+there,+I'm+Ikhsan;Computer+Science+Student+@+BINUS+Bandung;Web+Developer+%7C+Cyber+Security;Sensei+at+Schale+~" alt="Typing SVG" />
-</div>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=723555bc"><img src="profile/cards/header-light.svg?v=723555bc" alt="IKHSAN — Web Developer &amp; Cyber Security Enthusiast from Bandung, Indonesia" width="100%"></picture>
 
-<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg?v=cbb32f6b"><img src="profile/cards/about-light.svg?v=cbb32f6b" alt="Git log of what Ikhsan has been up to" width="100%"></picture>
 
-<div align="center">
-  <a href="https://github.com/Ikhsaaan334"><img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-  <a href="https://www.linkedin.com/in/muhammad-ikhsan-nur-rafid/"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-</div>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg?v=f9bb45f4"><img src="profile/cards/stack-light.svg?v=f9bb45f4" alt="Tools and technologies: TypeScript, JavaScript, Python, PHP, Go, C++, React, Laravel, Node.js, Tailwind CSS, Git, Docker, Linux, Burp Suite, Nmap" width="100%"></picture>
 
----
+<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=f2a91af6"><img src="profile/cards/stats-light.svg?v=f2a91af6" alt="GitHub stats: commits, pull requests, issues, stars and repositories" width="100%"></picture></td><td width="0.9%"></td><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=fdddbc97"><img src="profile/cards/languages-light.svg?v=fdddbc97" alt="Language breakdown over the last year" width="100%"></picture></td></tr></table>
 
-### 👨‍💻 About Me
-I am an Informatics/Computer Science student exploring the depths of **Cyber Security** and crafting web applications. I love building things for the web, diving into penetration testing, and writing clean code on my Windows machine. 
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=30b4cd3d"><img src="profile/cards/streak-light.svg?v=30b4cd3d" alt="Contribution graph for the last year with the longest streak highlighted" width="100%"></picture>
 
----
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg?v=33a48538"><img src="profile/cards/projects-heading-light.svg?v=33a48538" alt="Projects" width="100%"></picture>
 
-### 🛠️ Skillset and Tools
+<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-0-dark.svg?v=d2a1126c"><img src="profile/cards/project-0-light.svg?v=d2a1126c" alt="Project: Kodekita" width="100%"></picture></td><td width="0.9%"></td><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg?v=deb261c1"><img src="profile/cards/project-1-light.svg?v=deb261c1" alt="Project: hydrasec" width="100%"></picture></td></tr></table>
 
-<table>
-  <tr>
-    <td valign="top" width="50%">
-      <b>💻 Programming Languages</b><br><br>
-      <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-      <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" />
-      <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
-      <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" />
-      <img src="https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white" />
-      <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" />
-      <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" />
-    </td>
-    <td valign="top" width="50%">
-      <b>📦 Frameworks & Libraries</b><br><br>
-      <img src="https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white" />
-      <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" />
-      <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" />
-      <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white" />
-    </td>
-  </tr>
-  <tr>
-    <td valign="top" width="50%">
-      <b>🔧 Developer Tools</b><br><br>
-      <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" />
-      <img src="https://img.shields.io/badge/VS_Code-0078D4?style=flat-square&logo=visual-studio-code&logoColor=white" />
-      <img src="https://img.shields.io/badge/GitHub_Copilot-000000?style=flat-square&logo=github&logoColor=white" />
-      <img src="https://img.shields.io/badge/Antigravity-8A2BE2?style=flat-square&logo=python&logoColor=white" />
-    </td>
-    <td valign="top" width="50%">
-      <b>🛡️ Security Tools</b><br><br>
-      <img src="https://img.shields.io/badge/BurpSuite-FF6633?style=flat-square&logo=burpsuite&logoColor=white" />
-      <img src="https://img.shields.io/badge/SQLMAP-111111?style=flat-square&logo=linux&logoColor=white" />
-      <img src="https://img.shields.io/badge/Nuclei-0080C0?style=flat-square&logo=databricks&logoColor=white" />
-      <img src="https://img.shields.io/badge/Xray-FF4500?style=flat-square&logo=xray&logoColor=white" />
-      <img src="https://img.shields.io/badge/XSS_Strike-E34F26?style=flat-square&logo=html5&logoColor=white" />
-      <img src="https://img.shields.io/badge/Nmap-222222?style=flat-square&logo=nmap&logoColor=white" />
-      <img src="https://img.shields.io/badge/Metasploit-000000?style=flat-square&logo=metasploit&logoColor=white" />
-    </td>
-  </tr>
-</table>
+<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg?v=4d3063e4"><img src="profile/cards/project-2-light.svg?v=4d3063e4" alt="Project: sensei-desk" width="100%"></picture></td><td width="0.9%"></td><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg?v=6a26f58f"><img src="profile/cards/project-3-light.svg?v=6a26f58f" alt="Project: Neural-Fuzzy Forwarding" width="100%"></picture></td></tr></table>
 
----
+<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-0-dark.svg?v=fb157ea1"><img src="profile/cards/link-0-light.svg?v=fb157ea1" alt="Link: GitHub" width="100%"></picture></td><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg?v=05c4f13d"><img src="profile/cards/link-1-light.svg?v=05c4f13d" alt="Link: LinkedIn" width="100%"></picture></td></tr></table>
 
-### 📈 GitHub Analytics
-
-<div align="center">
-  <img src="https://github-stats-extended.vercel.app/api?username=Ikhsaaan334&rank_icon=github&custom_title=My%20Stats&show_icons=true&include_all_commits=true&theme=dracula" alt="GitHub Stats" width="49%" />
-  <img src="https://github-stats-extended.vercel.app/api/top-langs?username=Ikhsaaan334&layout=compact&langs_count=6&theme=dracula" alt="Top Languages" width="49%" />
-</div>
-
-<br>
-<div align="center">
-  <img src="https://media.tenor.com/Zq0rQh9W0K0AAAAi/hoshino-blue-archive.gif" width="60" alt="Chibi Hoshino" />
-</div>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg?v=26ad90ac"><img src="profile/cards/footer-light.svg?v=26ad90ac" alt="git push origin main — everything up-to-date" width="100%"></picture>
