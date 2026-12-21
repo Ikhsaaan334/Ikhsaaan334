@@ -1,16 +1,16 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=e7a695b2"><img src="profile/cards/header-light.svg?v=e7a695b2" alt="Muhammad Ikhsan Nur Rafid — Web Developer &amp; Cyber Security Enthusiast from Bandung, Indonesia" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=8ce08b6e"><img src="profile/cards/header-light.svg?v=8ce08b6e" alt="Muhammad Ikhsan Nur Rafid — Web Developer &amp; Cyber Security Enthusiast from Bandung, Indonesia" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg?v=02697c21"><img src="profile/cards/stack-light.svg?v=02697c21" alt="Tools and technologies: TypeScript, JavaScript, Python, PHP, Go, C, C++, React, Laravel, Node.js, Tailwind CSS, Git, Docker, Burp Suite, Nmap" width="100%"></picture>
 
 ## The city I built this year
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/city-dark.svg?v=2beb2bba"><img src="profile/cards/city-light.svg?v=2beb2bba" alt="Contribution city — the last year of contributions as an isometric skyline" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/city-dark.svg?v=560c1f4e"><img src="profile/cards/city-light.svg?v=560c1f4e" alt="Contribution city — the last year of contributions as an isometric skyline" width="100%"></picture>
 
 *Every building is a day; taller means more contributions.*
 
 ## Population
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/signal-dark.svg?v=1d28a045"><img src="profile/cards/signal-light.svg?v=1d28a045" alt="Profile Signal — live GitHub stats" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/signal-dark.svg?v=94cb3b9c"><img src="profile/cards/signal-light.svg?v=94cb3b9c" alt="Profile Signal — live GitHub stats" width="100%"></picture>
 
 ## Landmarks
 
