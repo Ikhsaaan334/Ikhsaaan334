@@ -4,9 +4,9 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg?v=f9bb45f4"><img src="profile/cards/stack-light.svg?v=f9bb45f4" alt="Tools and technologies: TypeScript, JavaScript, Python, PHP, Go, C++, React, Laravel, Node.js, Tailwind CSS, Git, Docker, Linux, Burp Suite, Nmap" width="100%"></picture>
 
-<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=a18c2fa4"><img src="profile/cards/stats-light.svg?v=a18c2fa4" alt="GitHub stats: commits, pull requests, issues, stars and repositories" width="100%"></picture></td><td width="0.9%"></td><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=ec565e54"><img src="profile/cards/languages-light.svg?v=ec565e54" alt="Language breakdown over the last year" width="100%"></picture></td></tr></table>
+<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=844c130e"><img src="profile/cards/stats-light.svg?v=844c130e" alt="GitHub stats: commits, pull requests, issues, stars and repositories" width="100%"></picture></td><td width="0.9%"></td><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=ec565e54"><img src="profile/cards/languages-light.svg?v=ec565e54" alt="Language breakdown over the last year" width="100%"></picture></td></tr></table>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=98e6e891"><img src="profile/cards/streak-light.svg?v=98e6e891" alt="Contribution graph for the last year with the longest streak highlighted" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=da9ee314"><img src="profile/cards/streak-light.svg?v=da9ee314" alt="Contribution graph for the last year with the longest streak highlighted" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg?v=33a48538"><img src="profile/cards/projects-heading-light.svg?v=33a48538" alt="Projects" width="100%"></picture>
 
