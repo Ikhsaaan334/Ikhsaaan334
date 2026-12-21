@@ -1,6 +1,6 @@
 {
   "username": "Ikhsaaan334",
-  "name": "IKHSAN",
+  "name": "Muhammad Ikhsan Nur Rafid",
   "role": "Web Developer & Cyber Security Enthusiast",
   "location": "Bandung, Indonesia",
   "avatar": "profile/avatar.jpg",
@@ -16,6 +16,7 @@
     { "name": "Python", "icon": "python" },
     { "name": "PHP", "icon": "php" },
     { "name": "Go", "icon": "go" },
+    { "name": "C", "icon": "c" },
     { "name": "C++", "icon": "cplusplus" },
     { "name": "React", "icon": "react" },
     { "name": "Laravel", "icon": "laravel" },
@@ -23,7 +24,6 @@
     { "name": "Tailwind CSS", "icon": "tailwindcss" },
     { "name": "Git", "icon": "git" },
     { "name": "Docker", "icon": "docker" },
-    { "name": "Linux", "icon": "linux" },
     { "name": "Burp Suite", "icon": "burpsuite" },
     { "name": "Nmap", "icon": "nmap" }
   ],

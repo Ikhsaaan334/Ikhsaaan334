@@ -24,6 +24,7 @@ const THEMES = {
     avatar: ["#F8EAE5", "#F2D9D3", "#F5BFB8", "#F0968E", "#EC6A62", "#E1141A", "#9A0B10"],
     avatarEmpty: "#F3E6DF",
     accent: "#E1141A", accentSoft: "#F08A80", glow: "#9A0B10", sweep: "#FFFFFF",
+    cube: { top: "#F2988F", se: "#E1141A", sw: "#9A0B10" },
   },
   dark: {
     card: "#140A0B", border: "#2E1A1C", text: "#FBF3EC", sub: "#A98F8B",
@@ -32,6 +33,7 @@ const THEMES = {
     avatar: ["#2A1211", "#3B1416", "#5A0D12", "#7A0F14", "#9A1218", "#E1141A", "#FF5A5E"],
     avatarEmpty: "#1B0E0F",
     accent: "#E1141A", accentSoft: "#FF5A5E", glow: "#FF5A5E", sweep: "#FFD9D9",
+    cube: { top: "#FF5A5E", se: "#C9151B", sw: "#7A0D12" },
   },
 };
 
@@ -204,17 +206,52 @@ class Timeline {
     return `b${idx}`;
   }
   css() {
-    const clear = 84;
     const rules = [];
     for (const idx of [...this.used].sort((a, b) => a - b)) {
       const pop = Math.min(3 + idx * ((this.step / this.total) * 100), 80);
-      const fadeInEnd = Math.min(pop + 2.2, clear - 1);
+      const fadeInEnd = Math.min(pop + 2.2, 99);
+      // pop in once, then stay — nothing ever disappears
       rules.push(
         `@keyframes k${idx}{0%{opacity:0;transform:scale(.55)}${pop}%{opacity:0;transform:scale(.55)}` +
-          `${fadeInEnd}%{opacity:1;transform:scale(1)}${clear}%{opacity:1;transform:scale(1)}` +
-          `${Math.min(clear + 3, 100)}%,100%{opacity:0;transform:scale(.55)}}`
+          `${fadeInEnd}%,100%{opacity:1;transform:scale(1)}}`
       );
-      rules.push(`.b${idx}{animation:k${idx} ${this.total}s linear infinite both}`);
+      rules.push(`.b${idx}{animation:k${idx} ${this.total}s linear 1 both}`);
+    }
+    return rules.join("");
+  }
+}
+
+// City timeline — same staggered entrance, but buildings rise from the
+// ground (scaleY from the bottom) instead of popping in place.
+class CityTimeline {
+  constructor(total) {
+    this.total = total;
+    this.step = 0.08;
+    this.used = new Set();
+  }
+  mark(t) {
+    const idx = Math.max(0, Math.round(t / this.step));
+    this.used.add(idx);
+    return idx;
+  }
+  at(t) { return `b${this.mark(t)}`; }
+  grow(t) { return `g${this.mark(t)}`; }
+  css() {
+    const popStep = (this.step / this.total) * 100;
+    const rules = [];
+    for (const idx of [...this.used].sort((a, b) => a - b)) {
+      const pop = Math.min(3 + idx * popStep, 80);
+      const fadeInEnd = Math.min(pop + 2.2, 99);
+      rules.push(
+        `@keyframes k${idx}{0%{opacity:0;transform:scale(.55)}${pop}%{opacity:0;transform:scale(.55)}` +
+          `${fadeInEnd}%,100%{opacity:1;transform:scale(1)}}`
+      );
+      rules.push(`.b${idx}{animation:k${idx} ${this.total}s linear 1 both}`);
+      rules.push(
+        `@keyframes r${idx}{0%{opacity:0;transform:scaleY(.05)}${pop}%{opacity:0;transform:scaleY(.05)}` +
+          `${fadeInEnd}%,100%{opacity:1;transform:scaleY(1)}}`
+      );
+      rules.push(`.g${idx}{animation:r${idx} ${this.total}s linear 1 both}`);
     }
     return rules.join("");
   }
@@ -282,12 +319,16 @@ class Card {
     this.chars = { regular: new Set(), bold: new Set() };
     this.body = [];
   }
-  // cls carries animation + colour classes, e.g. "q b3 sb"; extra only for anchors etc.
+  // colour classes only — text never pops (no pop-up animation on text, ever)
   text(x, y, size, str, cls, weight = "regular", extra = "") {
     const set = this.chars[weight];
     for (const ch of str) set.add(ch);
     const fw = weight === "bold" ? 'font-weight="700"' : "";
-    return `<text x="${x}" y="${y}" font-size="${size}" class="${cls}" ${fw} ${extra}>${esc(str)}</text>`;
+    const clean = cls
+      .split(/\s+/)
+      .filter((k) => k && k !== "q" && !/^b\d+$/.test(k) && !/^g\d+$/.test(k))
+      .join(" ");
+    return `<text x="${x}" y="${y}" font-size="${size}" class="${clean}" ${fw} ${extra}>${esc(str)}</text>`;
   }
   rect(x, y, w, h, fill, rx = 2, cls = "", extra = "") {
     const c = cls ? ` class="${cls}"` : "";
@@ -311,7 +352,7 @@ class Card {
       `@media (prefers-reduced-motion:reduce){*{animation:none !important}}`,
     ].join("");
     return (
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img">` +
+      `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img">` +
       `<style>${css}</style>` +
       `<rect width="${w}" height="${h}" rx="26" fill="${this.T.card}"/>` +
       `<rect x="1.5" y="1.5" width="${w - 3}" height="${h - 3}" rx="24.5" fill="none" stroke="${this.T.border}" stroke-width="3"/>` +
@@ -392,65 +433,65 @@ async function avatarGrid(theme, tl) {
 
 // ---------------------------------------------------------------- cards
 async function headerCard(theme, ctx) {
-  const W = 1280, H = 420;
+  const W = 1280, H = 340;
   const c = new Card(theme, new Timeline(12));
   const { config } = ctx;
-  const px = 44;
+  const px = 70;
 
-  const av = await avatarGrid(theme, c.tl);
-  for (const [gx, gy, fill, cls] of av.squares) {
-    c.body.push(c.gridSquare(px + gx * av.pitch, 30 + gy * av.pitch, av.cell, av.gap, fill, `q ${cls}`));
+  // round photo avatar, embedded small and clipped to a circle
+  const cx = px + 85, cy = H / 2, r = 82;
+  let avatar;
+  try {
+    const buf = await sharp(path.join(ROOT, "profile", "avatar.jpg"))
+      .resize(300, 300, { fit: "cover", position: "attention" })
+      .removeAlpha()
+      .jpeg({ quality: 82 })
+      .toBuffer();
+    const uri = `data:image/jpeg;base64,${buf.toString("base64")}`;
+    avatar =
+      `<clipPath id="avc"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>` +
+      `<image href="${uri}" xlink:href="${uri}" x="${cx - r}" y="${cy - r}" width="${r * 2}" height="${r * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#avc)"/>`;
+  } catch (e) {
+    console.log(`[render] avatar.jpg missing/broken (${e.message}) — using a plain disc.`);
+    avatar = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${theme.tile}" stroke="${theme.border}" stroke-width="2"/>`;
   }
-
-  const panelX = px + 40 * av.pitch + 44;
-  c.body.push(c.text(panelX, 84, 20, "$ whoami", "q " + c.tl.at(0.05) + " sb"));
-
-  const gCell = 18, gGap = 3, gPitch = gCell + gGap;
-  const cols = Math.floor((W - panelX - px) / gPitch);
-  const rows = 10;
-  const gridY = 104;
-  const rnd = mulberry32(1337);
-  const nameCols = config.name.length * 6 - 1;
-  const nameRow = 1;
-  const nameCol = Math.floor((cols - nameCols) / 2);
-  for (let r = 0; r < rows; r++) {
-    for (let col = 0; col < cols; col++) {
-      const x = panelX + col * gPitch;
-      const y = gridY + r * gPitch;
-      const inNameX = col >= nameCol && col < nameCol + nameCols;
-      const inNameY = r >= nameRow && r < nameRow + 7;
-      let level, cls, isName = false;
-      if (inNameX && inNameY) {
-        // quiet strip: only the letters light up here
-        const li = col - nameCol;
-        const glyph = FONT5x7[config.name[Math.floor(li / 6)]] || FONT5x7[" "];
-        const bit = li % 6;
-        isName = bit < 5 && (glyph[r - nameRow] >> (4 - bit)) & 1;
-        level = isName ? 4 : 0;
-        cls = "q " + (isName ? c.tl.at(2.0 + li * 0.055) : c.tl.at(0.15 + (col + r) * 0.03));
-      } else {
-        const roll = rnd();
-        level = roll < 0.7 ? 0 : roll < 0.94 ? 1 : roll < 0.99 ? 2 : 3;
-        cls = "q " + c.tl.at(0.15 + (col + r) * 0.03 + rnd() * 0.06);
-      }
-      c.body.push(c.gridSquare(x, y, gCell, gGap, theme.levels[level], cls));
-    }
-  }
-
-  const sweepW = 110;
-  const sweepY0 = gridY - 6;
-  const sweepH = rows * gPitch + 12;
   c.body.push(
-    `<rect class="sweep q" x="${panelX - sweepW}" y="${sweepY0}" width="${sweepW}" height="${sweepH}" fill="${theme.sweep}" opacity="0" rx="10"/>`
+    `<g>${avatar}` +
+      `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${theme.border}" stroke-width="3"/></g>`
+  );
+  // quiet inner ring, echoing the reference card's frame
+  c.body.push(
+    `<rect x="10" y="10" width="${W - 20}" height="${H - 20}" rx="18" fill="none" stroke="${theme.accentSoft}" stroke-opacity=".3" stroke-width="1.5"/>`
   );
 
-  c.body.push(c.text(panelX + 4, 348, 26, config.role, "q " + c.tl.at(3.9) + " tx", "bold"));
-  c.body.push(c.text(panelX + 4, 386, 20, "@ " + config.location, "q " + c.tl.at(4.1) + " sb"));
+  const hx = px + 205;
+  c.body.push(c.text(hx, 106, 16, "@" + config.username.toLowerCase(), "q " + c.tl.at(0.3) + " ac", "bold"));
+  c.body.push(
+    `<path class="swoosh" pathLength="1000" d="M ${hx + 175} 100 C ${hx + 430} 80, ${hx + 700} 68, 1160 60" fill="none" stroke="${theme.accentSoft}" stroke-width="2" stroke-linecap="round"/>`
+  );
+
+  c.body.push(c.text(hx, 164, 40, config.name, "q " + c.tl.at(0.5) + " tx", "bold"));
+  c.body.push(c.text(hx, 200, 18, config.role, "q " + c.tl.at(0.7) + " sb"));
+  c.body.push(c.text(hx, 228, 14, "@ " + config.location, "q " + c.tl.at(0.85) + " sb"));
+
+  // language pills, straight from the stack
+  const pills = config.stack.slice(0, 4);
+  let plx = hx;
+  pills.forEach((p) => {
+    const w = 26 + p.name.length * 8.2;
+    c.body.push(c.rect(plx, 252, w, 32, "none", 16, "", `stroke="${theme.border}" stroke-width="2"`));
+    c.body.push(c.text(plx + w / 2, 273, 13, p.name, "sb", "regular", `text-anchor="middle"`));
+    plx += w + 12;
+  });
+
+  // total stars, top-right
+  c.body.push(c.text(W - px, 104, 34, String(ctx.stats.stars), "q " + c.tl.at(0.9) + " tx", "bold", `text-anchor="end"`));
+  c.body.push(c.text(W - px, 128, 12, "TOTAL STARS", "q " + c.tl.at(1.05) + " ac", "bold", `text-anchor="end" letter-spacing="3"`));
 
   const extraCss =
-    `@keyframes sweepKf{0%,30%{transform:translateX(0);opacity:0}33%{opacity:.28}` +
-    `50%{transform:translateX(${cols * gPitch + sweepW}px);opacity:.28}54%,100%{transform:translateX(${cols * gPitch + sweepW}px);opacity:0}}` +
-    `.sweep{animation:sweepKf ${c.tl.total}s linear infinite both}`;
+    `@keyframes swKf{0%,5%{stroke-dashoffset:1000;opacity:0}9%{opacity:.8}` +
+    `16%,100%{stroke-dashoffset:0;opacity:.8}}` +
+    `.swoosh{stroke-dasharray:1000;animation:swKf ${c.tl.total}s linear 1 both}`;
   return c.svg(W, H, extraCss);
 }
 
@@ -459,7 +500,7 @@ function aboutCard(theme, ctx) {
   const c = new Card(theme, new Timeline(11));
   const px = 60;
 
-  c.body.push(c.text(px, 80, 20, "$ git log --graph --oneline", "q " + c.tl.at(0.05) + " sb"));
+  c.body.push(c.text(px, 80, 14, "GIT LOG", "q " + c.tl.at(0.05) + " ac", "bold", `letter-spacing="4"`));
 
   const lines = ctx.config.about;
   const lineH = 56;
@@ -498,7 +539,7 @@ function stackCard(theme, ctx) {
   const c = new Card(theme, new Timeline(13));
   const px = 57;
 
-  c.body.push(c.text(px + 3, 80, 20, "$ ls ~/stack", "q " + c.tl.at(0.05) + " sb"));
+  c.body.push(c.text(px + 3, 80, 14, "STACK", "q " + c.tl.at(0.05) + " ac", "bold", `letter-spacing="4"`));
 
   const items = ctx.config.stack.slice(0, 16);
   const perRow = 8;
@@ -508,14 +549,13 @@ function stackCard(theme, ctx) {
     const col = i % perRow, row = Math.floor(i / perRow);
     const x = px + col * (tw + gapX);
     const y = y0 + row * (th + gapY);
-    const cls = "q " + c.tl.at(0.3 + i * 0.16);
     const g = [];
-    g.push(c.rect(x, y, tw, th, theme.tile, 14, cls, `stroke="${theme.border}" stroke-width="2"`));
+    g.push(c.rect(x, y, tw, th, theme.tile, 14, "", `stroke="${theme.border}" stroke-width="2"`));
     const icon = iconPath(item.icon, 42);
     const cx = x + tw / 2, cy = y + 62;
-    g.push(drawIcon(item.icon, cx - 21, cy - 21, 42, theme.text, cls));
+    g.push(drawIcon(item.icon, cx - 21, cy - 21, 42, theme.text, ""));
     const nameSize = item.name.length > 9 ? 13 : 15;
-    g.push(c.text(cx, y + 112, nameSize, item.name, cls + " tx", "regular", `text-anchor="middle"`));
+    g.push(c.text(cx, y + 112, nameSize, item.name, "tx", "regular", `text-anchor="middle"`));
     c.body.push(g.join(""));
   });
   return c.svg(W, H);
@@ -525,13 +565,39 @@ function sampleBadge(c, xRight) {
   return c.text(xRight, 80, 15, "· sample data", "q " + c.tl.at(0.2) + " sb", "regular", `text-anchor="end"`);
 }
 
+// ambient drifting particles — tiny squares that float and twinkle softly,
+// never disappearing (opacity floor .14, drift is alternate so it never snaps)
+const PT_CSS =
+  `@keyframes ptDriftA{0%{transform:translate(0,0)}100%{transform:translate(5px,-12px)}}` +
+  `@keyframes ptDriftB{0%{transform:translate(0,0)}100%{transform:translate(-6px,-9px)}}` +
+  `@keyframes ptTw{0%,100%{opacity:.14}50%{opacity:.7}}` +
+  `.pt0{animation:ptDriftA 7s ease-in-out -1s infinite alternate,ptTw 4.2s ease-in-out -.3s infinite}` +
+  `.pt1{animation:ptDriftB 9s ease-in-out -3.1s infinite alternate,ptTw 5.3s ease-in-out -1.6s infinite}` +
+  `.pt2{animation:ptDriftA 6.2s ease-in-out -5.2s infinite alternate,ptTw 3.6s ease-in-out -2.2s infinite}` +
+  `.pt3{animation:ptDriftB 8.4s ease-in-out -2.2s infinite alternate,ptTw 4.8s ease-in-out -1.1s infinite}`;
+
+function particleField(theme, count, seed, w, h, avoid = []) {
+  const rnd = mulberry32(seed);
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const x = 24 + rnd() * (w - 48), y = 16 + rnd() * (h - 32);
+    if (avoid.some(([x0, y0, x1, y1]) => x > x0 && x < x1 && y > y0 && y < y1)) continue;
+    const s = 1.6 + rnd() * 2.2;
+    const col = rnd() < 0.62 ? theme.accentSoft : theme.text;
+    out.push(
+      `<rect class="pt${i % 4}" opacity=".45" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" rx="${(s / 2).toFixed(1)}" fill="${col}"/>`
+    );
+  }
+  return out.join("");
+}
+
 function statsCard(theme, ctx) {
   const W = 630, H = 520;
   const c = new Card(theme, new Timeline(11));
   const px = 44;
   const s = ctx.stats;
 
-  c.body.push(c.text(px, 80, 20, "$ gh stats", "q " + c.tl.at(0.05) + " sb"));
+  c.body.push(c.text(px, 80, 14, "STATS", "q " + c.tl.at(0.05) + " ac", "bold", `letter-spacing="4"`));
   if (ctx.sample) c.body.push(sampleBadge(c, W - px));
 
   const metrics = [
@@ -566,7 +632,7 @@ function languagesCard(theme, ctx) {
   const c = new Card(theme, new Timeline(12));
   const px = 44;
 
-  c.body.push(c.text(px, 80, 20, "$ gh lang", "q " + c.tl.at(0.05) + " sb"));
+  c.body.push(c.text(px, 80, 14, "LANGUAGES", "q " + c.tl.at(0.05) + " ac", "bold", `letter-spacing="4"`));
   if (ctx.sample) c.body.push(sampleBadge(c, W - px));
 
   const langs = ctx.languages.slice(0, 10);
@@ -618,7 +684,7 @@ function streakCard(theme, ctx) {
   const px = 44;
   const { calendar, streak } = ctx.data;
 
-  c.body.push(c.text(px, 80, 20, "$ git streak", "q " + c.tl.at(0.05) + " sb"));
+  c.body.push(c.text(px, 80, 14, "STREAK", "q " + c.tl.at(0.05) + " ac", "bold", `letter-spacing="4"`));
   if (ctx.sample) c.body.push(sampleBadge(c, W - px));
 
   const cell = 12, gap = 2, pitch = cell + gap;
@@ -680,16 +746,192 @@ function streakCard(theme, ctx) {
   return c.svg(W, H);
 }
 
-function projectsHeading(theme, ctx) {
-  const W = 1280, H = 140;
-  const c = new Card(theme, new Timeline(10));
-  const px = 48;
-  for (let i = 0; i < 3; i++) {
-    c.body.push(c.rect(px + i * 26, 56, 16, 16, theme.levels[i + 2], 4, "q " + c.tl.at(0.1 + i * 0.12)));
+function cityCard(theme, ctx) {
+  const W = 1280, H = 560, T = 14;
+  const c = new Card(theme, new CityTimeline(T));
+  const { config } = ctx;
+  const { calendar } = ctx.data;
+  const days = calendar.days;
+  const weeks = [];
+  for (let i = 0; i < days.length; i += 7) weeks.push(days.slice(i, i + 7));
+  const activeDays = days.filter((d) => d.count > 0).length;
+  const busiestDay = days.reduce((m, d) => Math.max(m, d.count), 0);
+
+  // ---- ambient background: soft city glow + drifting ember squares -------
+  c.body.push(
+    `<defs><radialGradient id="cityGlow"><stop offset="0" stop-color="${theme.accent}" stop-opacity=".12"/>` +
+      `<stop offset="1" stop-color="${theme.accent}" stop-opacity="0"/></radialGradient></defs>` +
+      `<ellipse cx="770" cy="330" rx="500" ry="165" fill="url(#cityGlow)"/>`
+  );
+  // keep the air clear where text lives: stats block, signature, sample badge
+  c.body.push(
+    particleField(theme, 42, 20261221, W, H, [
+      [40, 58, 348, 246],
+      [40, 486, 445, 550],
+      [1035, 70, 1246, 110],
+    ])
+  );
+
+  // ---- stats block, top-left — the reference card's layout ---------------
+  c.body.push(c.text(60, 92, 14, "CONTRIBUTION CITY", "q " + c.tl.at(0.05) + " ac", "bold", `letter-spacing="4"`));
+  c.body.push(c.text(60, 140, 44, String(calendar.total), "q " + c.tl.at(0.25) + " tx", "bold"));
+  c.body.push(c.text(60, 168, 15, "contributions in the last year", "q " + c.tl.at(0.4) + " sb"));
+  c.body.push(c.text(60, 202, 15, `${activeDays} active days`, "q " + c.tl.at(0.55) + " sb"));
+  c.body.push(c.text(60, 226, 15, `Busiest day: ${busiestDay}`, "q " + c.tl.at(0.7) + " sb"));
+  if (ctx.sample) {
+    c.body.push(c.text(W - 60, 92, 13, "· sample data", "q " + c.tl.at(0.2) + " sb", "regular", `text-anchor="end"`));
   }
-  c.body.push(c.text(px + 92, 70, 28, "projects", "q " + c.tl.at(0.4) + " tx", "bold"));
-  c.body.push(c.text(W - px, 68, 18, `${ctx.config.projects.length} pinned repositories`, "q " + c.tl.at(0.6) + " sb", "regular", `text-anchor="end"`));
+
+  // ---- isometric platform: one tile per day — the full 53×7 city block ---
+  const O = { x: 330, y: 130 }; // (week 0, day 0) corner
+  const cell = (w, d) => ({ x: O.x + (w + d) * 15, y: O.y + (w - d) * 7.5 });
+  const tile = (w, d) => {
+    const p = cell(w, d);
+    return (
+      `<polygon points="${p.x},${p.y - 7.5} ${p.x + 15},${p.y} ${p.x},${p.y + 7.5} ${p.x - 15},${p.y}" ` +
+      `fill="${theme.tile}" stroke="${theme.border}" stroke-width="1"/>`
+    );
+  };
+  const order = [];
+  for (let w = 0; w < weeks.length; w++)
+    for (let d = 0; d < weeks[w].length; d++) order.push([w, d]);
+  // painter's order — buildings must sit over the tiles behind them
+  order.sort((a, b) => (a[0] - a[1]) - (b[0] - b[1]));
+  for (const [w, d] of order) c.body.push(tile(w, d));
+
+  // ---- buildings: one per day, spread across the whole block -------------
+  // slim footprint (≈60% of the tile) so the street grid stays visible
+  const K = theme.cube, CH = 13, HW = 9, HH = 4.5;
+  const floors = (n) => (n <= 0 ? 0 : Math.min(6, 1 + Math.floor(n / 3)));
+  for (const [w, d] of order) {
+    const day = weeks[w][d];
+    const n = floors(day.count);
+    if (!n) continue;
+    const p = cell(w, d);
+    const g = [];
+    for (let i = 0; i < n; i++) {
+      const z0 = i * CH, z1 = z0 + CH;
+      g.push(`<polygon points="${p.x - HW},${p.y - z0} ${p.x},${p.y + HH - z0} ${p.x},${p.y + HH - z1} ${p.x - HW},${p.y - z1}" fill="${K.sw}"/>`);
+      g.push(`<polygon points="${p.x},${p.y + HH - z0} ${p.x + HW},${p.y - z0} ${p.x + HW},${p.y - z1} ${p.x},${p.y + HH - z1}" fill="${K.se}"/>`);
+      g.push(`<polygon points="${p.x},${p.y - z1 - HH} ${p.x + HW},${p.y - z1} ${p.x},${p.y + HH - z1} ${p.x - HW},${p.y - z1}" fill="${K.top}"/>`);
+    }
+    // voxel seams between stacked cubes
+    for (let i = 1; i < n; i++) {
+      const z = i * CH;
+      g.push(`<path d="M ${p.x - HW} ${p.y - z} L ${p.x} ${p.y + HH - z} L ${p.x + HW} ${p.y - z}" stroke="#000" stroke-opacity=".22" stroke-width="1" fill="none"/>`);
+    }
+    c.body.push(`<g class="q gr ${c.tl.grow(0.4 + w * 0.16 + d * 0.05)}">${g.join("")}</g>`);
+  }
+
+  // ---- signature, bottom-left like the reference card ---------------------
+  c.body.push(c.text(60, 508, 13, "@" + config.username, "q " + c.tl.at(6.6) + " tx", "bold"));
+  c.body.push(c.text(60, 530, 11, "every building is one day · taller means more commits", "q " + c.tl.at(6.8) + " sb", "regular", `opacity=".75"`));
+
+  return c.svg(W, H, `.gr{transform-box:fill-box;transform-origin:50% 100%}` + PT_CSS);
+}
+
+function signalCard(theme, ctx) {
+  const W = 1280, H = 280;
+  const c = new Card(theme, new Timeline(12));
+  const px = 60;
+  const s = ctx.stats;
+
+  c.body.push(c.text(px, 88, 26, "Profile Signal", "q " + c.tl.at(0.1) + " tx", "bold"));
+  c.body.push(c.text(px, 114, 14, "live github stats", "q " + c.tl.at(0.25) + " sb", "regular", `letter-spacing="1"`));
+  c.body.push(
+    `<g><circle cx="${W - 72}" cy="80" r="9" fill="none" stroke="${theme.border}" stroke-width="1.5"/>` +
+      c.text(W - 72, 85, 11, "i", "ac", "bold", `text-anchor="middle"`) +
+      `</g>`
+  );
+
+  const boxes = [
+    ["stars", s.stars],
+    ["contributions", s.commits],
+    ["repos", s.repos],
+    ["followers", s.followers],
+  ];
+  const max = Math.max(...boxes.map(([, v]) => v), 1);
+  const bw = (W - px * 2 - 3 * 16) / 4, bh = 108, y0 = 138;
+  boxes.forEach(([label, value], i) => {
+    const x = px + i * (bw + 16);
+    const g = [];
+    g.push(c.rect(x, y0, bw, bh, theme.tile, 14, "", `stroke="${theme.border}" stroke-width="1.5"`));
+    g.push(c.text(x + 20, y0 + 30, 11, label.toUpperCase(), "sb", "bold", `letter-spacing="2.5"`));
+    g.push(c.text(x + 20, y0 + 72, 30, String(value), "tx", "bold"));
+    // relative bar — log scale against the biggest number
+    const pct = Math.log(1 + value) / Math.log(1 + max);
+    const trackW = bw - 40;
+    g.push(c.rect(x + 20, y0 + 88, trackW, 5, theme.grid0, 2.5, ""));
+    g.push(c.rect(x + 20, y0 + 88, Math.max(6, trackW * pct), 5, theme.accent, 2.5, "bar q " + c.tl.at(0.7 + i * 0.25)));
+    c.body.push(`<g>${g.join("")}</g>`);
+  });
+  return c.svg(W, H, `.bar{transform-box:fill-box;transform-origin:0% 50%}`);
+}
+
+function landmarksCard(theme, ctx) {
+  const W = 1280, H = 500;
+  const c = new Card(theme, new Timeline(13));
+  const px = 60;
+  const projects = ctx.config.projects.slice(0, 4);
+  const langPct = new Map(ctx.languages.map((l) => [l.name, l.pct]));
+
+  c.body.push(c.text(px, 78, 14, "PROJECTS", "q " + c.tl.at(0.1) + " ac", "bold", `letter-spacing="4"`));
+  c.body.push(c.text(W - px, 78, 13, `${ctx.config.projects.length} projects`, "q " + c.tl.at(0.25) + " sb", "regular", `text-anchor="end"`));
+
+  const tw = (W - px * 2 - 18) / 2, th = 172, y0 = 100;
+  projects.forEach((p, i) => {
+    const col = i % 2, row = Math.floor(i / 2);
+    const x = px + col * (tw + 18), y = y0 + row * (th + 18);
+    const cls = "";
+    const g = [];
+    g.push(c.rect(x, y, tw, th, theme.tile, 14, "", `stroke="${theme.border}" stroke-width="1.5"`));
+    const dot = LANG_COLORS[p.language] || theme.accent;
+    g.push(`<circle cx="${x + 24}" cy="${y + 22}" r="4" fill="${dot}"/>`);
+    g.push(c.text(x + 36, y + 27, 12, p.language, cls + " sb"));
+    const name = p.name.length > 34 ? p.name.slice(0, 33) + "…" : p.name;
+    g.push(c.text(x + 20, y + 60, 19, name, cls + " tx", "bold"));
+    wrapText(p.description, 52, 2).forEach((line, li) => {
+      g.push(c.text(x + 20, y + 86 + li * 19, 12.5, line, cls + " sb"));
+    });
+    let txp = x + 20;
+    (p.tags || []).slice(0, 3).forEach((t) => {
+      const w = 20 + t.length * 6.6;
+      g.push(c.rect(txp, y + 126, w, 24, "none", 12, "", `stroke="${theme.border}" stroke-width="1.5"`));
+      g.push(c.text(txp + w / 2, y + 142, 10.5, t, cls + " sb", "regular", `text-anchor="middle"`));
+      txp += w + 10;
+    });
+    // donut ring — this language's share of the year's code
+    const pct = Math.round(langPct.get(p.language) ?? 40);
+    const cx2 = x + tw - 58, cy2 = y + th / 2, r = 26;
+    const CIRC = 2 * Math.PI * r;
+    g.push(`<circle cx="${cx2}" cy="${cy2}" r="${r}" fill="none" stroke="${theme.grid0}" stroke-width="5"/>`);
+    g.push(
+      `<circle cx="${cx2}" cy="${cy2}" r="${r}" fill="none" stroke="${dot}" stroke-width="5" stroke-linecap="round" ` +
+        `stroke-dasharray="${((pct / 100) * CIRC).toFixed(1)} ${CIRC.toFixed(1)}" transform="rotate(-90 ${cx2} ${cy2})"/>`
+    );
+    g.push(c.text(cx2, cy2 + 5, 13, pct + "%", cls + " tx", "bold", `text-anchor="middle"`));
+    c.body.push(`<g class="${cls}">${g.join("")}</g>`);
+  });
   return c.svg(W, H);
+}
+
+function visitCard(theme, ctx) {
+  const W = 1280, H = 160;
+  const c = new Card(theme, new Timeline(11));
+  const pw = 320, ph = 54, x0 = (W - pw) / 2, y0 = (H - ph) / 2;
+  c.body.push(particleField(theme, 14, 4242, W, H, [[430, 22, 850, 138]]));
+  c.body.push(
+    `<rect class="halo2" opacity=".12" x="${x0 - 6}" y="${y0 - 6}" width="${pw + 12}" height="${ph + 12}" rx="33" fill="none" stroke="${theme.accentSoft}" stroke-width="1.5"/>`
+  );
+  c.body.push(c.rect(x0, y0, pw, ph, theme.tile, 27, "", `stroke="${theme.border}" stroke-width="2"`));
+  c.body.push(drawIcon("github", x0 + 26, y0 + 13, 28, theme.text, ""));
+  c.body.push(c.text(x0 + 66, y0 + 34, 16, "Visit @" + ctx.config.username, "tx", "bold"));
+  return c.svg(
+    W,
+    H,
+    `@keyframes halo2Kf{0%{opacity:.12}100%{opacity:.5}}.halo2{animation:halo2Kf 2.6s ease-in-out infinite alternate}` +
+      PT_CSS
+  );
 }
 
 function projectCard(theme, ctx, index) {
@@ -862,20 +1104,12 @@ async function buildCard(name, w, h, alt, fn) {
   console.log(`[render] card ${name} ok`);
 }
 
-await buildCard("header", 1280, 420, `${config.name} — ${config.role} from ${config.location}`, (t) => headerCard(t, ctx));
-await buildCard("about", 1280, 330, "Git log of what Ikhsan has been up to", (t) => aboutCard(t, ctx));
+await buildCard("header", 1280, 340, `${config.name} — ${config.role} from ${config.location}`, (t) => headerCard(t, ctx));
 await buildCard("stack", 1280, 460, "Tools and technologies: " + config.stack.map((s) => s.name).join(", "), (t) => stackCard(t, ctx));
-await buildCard("stats", 630, 520, "GitHub stats: commits, pull requests, issues, stars and repositories", (t) => statsCard(t, ctx));
-await buildCard("languages", 630, 520, "Language breakdown over the last year", (t) => languagesCard(t, ctx));
-await buildCard("streak", 1280, 400, "Contribution graph for the last year with the longest streak highlighted", (t) => streakCard(t, ctx));
-await buildCard("projects-heading", 1280, 140, "Projects", (t) => projectsHeading(t, ctx));
-for (let i = 0; i < ctx.config.projects.length; i++) {
-  await buildCard(`project-${i}`, 630, 300, `Project: ${ctx.config.projects[i].name}`, (t) => projectCard(t, ctx, i));
-}
-for (let i = 0; i < ctx.config.links.length; i++) {
-  await buildCard(`link-${i}`, ctx.config.links.length <= 2 ? 630 : 300, 96, `Link: ${ctx.config.links[i].name}`, (t) => linkCard(t, ctx, i));
-}
-await buildCard("footer", 1280, 250, "git push origin main — everything up-to-date", (t) => footerCard(t, ctx));
+await buildCard("city", 1280, 560, "Contribution city — the last year of contributions as an isometric skyline", (t) => cityCard(t, ctx));
+await buildCard("signal", 1280, 280, "Profile Signal — live GitHub stats", (t) => signalCard(t, ctx));
+await buildCard("landmarks", 1280, 500, "Landmarks — the pinned projects", (t) => landmarksCard(t, ctx));
+await buildCard("visit", 1280, 160, "Visit Ikhsaaan334 on GitHub", (t) => visitCard(t, ctx));
 
 // ---------------------------------------------------------------- README
 const img = (card, widthAttr = "100%") => {
@@ -893,36 +1127,39 @@ const pair = (a, b) =>
 const parts = [];
 parts.push(img(built.find((c) => c.name === "header")));
 parts.push("");
-parts.push(img(built.find((c) => c.name === "about")));
-parts.push("");
 parts.push(img(built.find((c) => c.name === "stack")));
 parts.push("");
-parts.push(pair(built.find((c) => c.name === "stats"), built.find((c) => c.name === "languages")));
+parts.push("## The city I built this year");
 parts.push("");
-parts.push(img(built.find((c) => c.name === "streak")));
+parts.push(img(built.find((c) => c.name === "city")));
 parts.push("");
-parts.push(img(built.find((c) => c.name === "projects-heading")));
+parts.push("*Every building is a day; taller means more contributions.*");
 parts.push("");
-parts.push(pair(built.find((c) => c.name === "project-0"), built.find((c) => c.name === "project-1")));
+parts.push("## Population");
 parts.push("");
-parts.push(pair(built.find((c) => c.name === "project-2"), built.find((c) => c.name === "project-3")));
+parts.push(img(built.find((c) => c.name === "signal")));
+parts.push("");
+parts.push("## Landmarks");
+parts.push("");
+parts.push(img(built.find((c) => c.name === "landmarks")));
+parts.push("");
+parts.push("## Visit");
 parts.push("");
 {
-  const linkCards = built.filter((c) => /^link-\d+$/.test(c.name));
-  const wide = linkCards.length <= 2;
-  const rows = [];
-  const perRow = wide ? 2 : 4;
-  for (let i = 0; i < linkCards.length; i += perRow) {
-    const cells = linkCards.slice(i, i + perRow).map((c) => `<td width="${wide ? 49.5 : 23}%">${img(c)}</td>`);
-    const pad = perRow - cells.length;
-    for (let p = 0; p < pad; p++) cells.push(`<td width="${wide ? 49.5 : 23}%"></td>`);
-    rows.push(`<tr>${cells.join("")}</tr>`);
-  }
-  parts.push(`<table width="100%" cellpadding="0" cellspacing="0" border="0">${rows.join("")}</table>`);
+  const visit = built.find((c) => c.name === "visit");
+  parts.push(
+    `[<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/visit-dark.svg?v=${visit.hash}">` +
+      `<img src="profile/cards/visit-light.svg?v=${visit.hash}" alt="Visit ${config.username} on GitHub" width="100%"></picture>](https://github.com/${config.username})`
+  );
 }
 parts.push("");
-parts.push(img(built.find((c) => c.name === "footer")));
+parts.push("<div align=\"center\">");
 parts.push("");
+parts.push("GITHUB");
+parts.push("");
+parts.push(`${config.name} • [github.com/${config.username}](https://github.com/${config.username})`);
+parts.push("");
+parts.push("</div>");
 
 await writeFile(path.join(ROOT, "README.md"), parts.join("\n"));
 console.log(`[render] Wrote README.md with ${built.length} cards (light + dark).`);

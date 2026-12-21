@@ -1,19 +1,29 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=723555bc"><img src="profile/cards/header-light.svg?v=723555bc" alt="IKHSAN — Web Developer &amp; Cyber Security Enthusiast from Bandung, Indonesia" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=e7a695b2"><img src="profile/cards/header-light.svg?v=e7a695b2" alt="Muhammad Ikhsan Nur Rafid — Web Developer &amp; Cyber Security Enthusiast from Bandung, Indonesia" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg?v=cbb32f6b"><img src="profile/cards/about-light.svg?v=cbb32f6b" alt="Git log of what Ikhsan has been up to" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg?v=02697c21"><img src="profile/cards/stack-light.svg?v=02697c21" alt="Tools and technologies: TypeScript, JavaScript, Python, PHP, Go, C, C++, React, Laravel, Node.js, Tailwind CSS, Git, Docker, Burp Suite, Nmap" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg?v=f9bb45f4"><img src="profile/cards/stack-light.svg?v=f9bb45f4" alt="Tools and technologies: TypeScript, JavaScript, Python, PHP, Go, C++, React, Laravel, Node.js, Tailwind CSS, Git, Docker, Linux, Burp Suite, Nmap" width="100%"></picture>
+## The city I built this year
 
-<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=844c130e"><img src="profile/cards/stats-light.svg?v=844c130e" alt="GitHub stats: commits, pull requests, issues, stars and repositories" width="100%"></picture></td><td width="0.9%"></td><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=ec565e54"><img src="profile/cards/languages-light.svg?v=ec565e54" alt="Language breakdown over the last year" width="100%"></picture></td></tr></table>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/city-dark.svg?v=2beb2bba"><img src="profile/cards/city-light.svg?v=2beb2bba" alt="Contribution city — the last year of contributions as an isometric skyline" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=da9ee314"><img src="profile/cards/streak-light.svg?v=da9ee314" alt="Contribution graph for the last year with the longest streak highlighted" width="100%"></picture>
+*Every building is a day; taller means more contributions.*
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg?v=33a48538"><img src="profile/cards/projects-heading-light.svg?v=33a48538" alt="Projects" width="100%"></picture>
+## Population
 
-<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-0-dark.svg?v=d2a1126c"><img src="profile/cards/project-0-light.svg?v=d2a1126c" alt="Project: Kodekita" width="100%"></picture></td><td width="0.9%"></td><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg?v=deb261c1"><img src="profile/cards/project-1-light.svg?v=deb261c1" alt="Project: hydrasec" width="100%"></picture></td></tr></table>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/signal-dark.svg?v=1d28a045"><img src="profile/cards/signal-light.svg?v=1d28a045" alt="Profile Signal — live GitHub stats" width="100%"></picture>
 
-<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg?v=4d3063e4"><img src="profile/cards/project-2-light.svg?v=4d3063e4" alt="Project: sensei-desk" width="100%"></picture></td><td width="0.9%"></td><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg?v=6a26f58f"><img src="profile/cards/project-3-light.svg?v=6a26f58f" alt="Project: Neural-Fuzzy Forwarding" width="100%"></picture></td></tr></table>
+## Landmarks
 
-<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-0-dark.svg?v=fb157ea1"><img src="profile/cards/link-0-light.svg?v=fb157ea1" alt="Link: GitHub" width="100%"></picture></td><td width="49.5%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg?v=05c4f13d"><img src="profile/cards/link-1-light.svg?v=05c4f13d" alt="Link: LinkedIn" width="100%"></picture></td></tr></table>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/landmarks-dark.svg?v=5b48f04c"><img src="profile/cards/landmarks-light.svg?v=5b48f04c" alt="Landmarks — the pinned projects" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg?v=26ad90ac"><img src="profile/cards/footer-light.svg?v=26ad90ac" alt="git push origin main — everything up-to-date" width="100%"></picture>
+## Visit
+
+[<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/visit-dark.svg?v=88c3b88b"><img src="profile/cards/visit-light.svg?v=88c3b88b" alt="Visit Ikhsaaan334 on GitHub" width="100%"></picture>](https://github.com/Ikhsaaan334)
+
+<div align="center">
+
+GITHUB
+
+Muhammad Ikhsan Nur Rafid • [github.com/Ikhsaaan334](https://github.com/Ikhsaaan334)
+
+</div>
