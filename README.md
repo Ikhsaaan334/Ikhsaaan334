@@ -4,7 +4,7 @@
 
 ## The city I built this year
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/city-dark.svg?v=560c1f4e"><img src="profile/cards/city-light.svg?v=560c1f4e" alt="Contribution city — the last year of contributions as an isometric skyline" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/city-dark.svg?v=726766c3"><img src="profile/cards/city-light.svg?v=726766c3" alt="Contribution city — the last year of contributions as an isometric skyline" width="100%"></picture>
 
 *Every building is a day; taller means more contributions.*
 
@@ -14,7 +14,7 @@
 
 ## Landmarks
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/landmarks-dark.svg?v=5b48f04c"><img src="profile/cards/landmarks-light.svg?v=5b48f04c" alt="Landmarks — the pinned projects" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/landmarks-dark.svg?v=f2e45dd5"><img src="profile/cards/landmarks-light.svg?v=f2e45dd5" alt="Landmarks — the pinned projects" width="100%"></picture>
 
 ## Visit
 
