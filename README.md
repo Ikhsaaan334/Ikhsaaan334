@@ -4,13 +4,13 @@
 
 ## The city I built this year
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/city-dark.svg?v=7b3f4843"><img src="profile/cards/city-light.svg?v=7b3f4843" alt="Contribution city — the last year of contributions as an isometric skyline" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/city-dark.svg?v=c82a7724"><img src="profile/cards/city-light.svg?v=c82a7724" alt="Contribution city — the last year of contributions as an isometric skyline" width="100%"></picture>
 
 *Every building is a day; taller means more contributions.*
 
 ## Population
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/signal-dark.svg?v=94cb3b9c"><img src="profile/cards/signal-light.svg?v=94cb3b9c" alt="Profile Signal — live GitHub stats" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/signal-dark.svg?v=d17903ac"><img src="profile/cards/signal-light.svg?v=d17903ac" alt="Profile Signal — live GitHub stats" width="100%"></picture>
 
 ## Landmarks
 
