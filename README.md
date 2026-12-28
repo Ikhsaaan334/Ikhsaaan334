@@ -4,7 +4,7 @@
 
 ## The city I built this year
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/city-dark.svg?v=66d883cd"><img src="profile/cards/city-light.svg?v=66d883cd" alt="Contribution city — the last year of contributions as an isometric skyline" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/city-dark.svg?v=e7b166c4"><img src="profile/cards/city-light.svg?v=e7b166c4" alt="Contribution city — the last year of contributions as an isometric skyline" width="100%"></picture>
 
 *Every building is a day; taller means more contributions.*
 
