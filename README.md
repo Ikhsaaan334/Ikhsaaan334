@@ -4,17 +4,17 @@
 
 ## The city I built this year
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/city-dark.svg?v=cb4cea98"><img src="profile/cards/city-light.svg?v=cb4cea98" alt="Contribution city — the last year of contributions as an isometric skyline" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/city-dark.svg?v=5d8f142e"><img src="profile/cards/city-light.svg?v=5d8f142e" alt="Contribution city — the last year of contributions as an isometric skyline" width="100%"></picture>
 
 *Every building is a day; taller means more contributions.*
 
 ## Population
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/signal-dark.svg?v=d17903ac"><img src="profile/cards/signal-light.svg?v=d17903ac" alt="Profile Signal — live GitHub stats" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/signal-dark.svg?v=0dbdb895"><img src="profile/cards/signal-light.svg?v=0dbdb895" alt="Profile Signal — live GitHub stats" width="100%"></picture>
 
 ## Landmarks
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/landmarks-dark.svg?v=f2e45dd5"><img src="profile/cards/landmarks-light.svg?v=f2e45dd5" alt="Landmarks — the pinned projects" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/landmarks-dark.svg?v=d2012db3"><img src="profile/cards/landmarks-light.svg?v=d2012db3" alt="Landmarks — the pinned projects" width="100%"></picture>
 
 ## Visit
 
